@@ -8,7 +8,7 @@ description = "Desktop UI for Rust Neural Networks"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2.13.1", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rust_neural_networks = { path = ".." }

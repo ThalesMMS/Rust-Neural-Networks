@@ -14,6 +14,15 @@ pub const RUN_RECORD_SCHEMA_VERSION: &str = "0";
 pub const DEFAULT_REGISTRY_DIR: &str = "runs";
 pub const RUN_RECORD_FILENAME: &str = "run.json";
 
+/// UTC timestamp for run records, with the same numeric offset as existing records.
+pub fn timestamp_now() -> String {
+    time::OffsetDateTime::now_utc()
+        .format(time::macros::format_description!(
+            "[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond digits:9]+00:00"
+        ))
+        .expect("UTC timestamp format is valid")
+}
+
 /// Minimal placeholder dataset metadata when the training code doesn't expose
 /// sizes or preprocessing details.
 ///
@@ -280,7 +289,7 @@ pub fn run_record_from_sweep_result(
     sweep_result: &crate::sweep::SweepResult,
     run_id: impl Into<String>,
 ) -> RunRecord {
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = timestamp_now();
 
     RunRecord {
         schema_version: RUN_RECORD_SCHEMA_VERSION.to_string(),

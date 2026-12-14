@@ -232,7 +232,7 @@ fn main() {
 
     let seed = parse_seed_override(&args).unwrap_or(1);
     let run_id = rust_neural_networks::experiment_registry_run_id::generate_run_id();
-    let timestamp_start = chrono::Utc::now().to_rfc3339();
+    let timestamp_start = rust_neural_networks::experiment_registry::timestamp_now();
     let mut rng = SimpleRng::new(seed);
 
     // Augmentation RNG for use with gather_batch
@@ -647,7 +647,7 @@ fn main() {
         run_id,
         run_name,
         timestamp_start,
-        timestamp_end: Some(chrono::Utc::now().to_rfc3339()),
+        timestamp_end: Some(rust_neural_networks::experiment_registry::timestamp_now()),
         model_type: "mnist_cnn".to_string(),
         command: Some(std::env::args().collect::<Vec<_>>().join(" ")),
         status: rust_neural_networks::experiment_registry::RunStatus::Completed,

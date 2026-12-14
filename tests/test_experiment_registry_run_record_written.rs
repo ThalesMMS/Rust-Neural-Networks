@@ -7,6 +7,24 @@ use rust_neural_networks::experiment_registry::{
 use rust_neural_networks::experiment_registry_run_id::generate_run_id;
 
 #[test]
+fn registry_timestamps_and_run_ids_keep_their_utc_formats() {
+    let timestamp = rust_neural_networks::experiment_registry::timestamp_now();
+    assert!(timestamp.ends_with("+00:00"));
+    time::OffsetDateTime::parse(&timestamp, &time::format_description::well_known::Rfc3339)
+        .expect("run record timestamp must be RFC 3339");
+
+    let run_id = generate_run_id();
+    let (stamp, suffix) = run_id.split_once('_').expect("timestamp and suffix");
+    time::PrimitiveDateTime::parse(
+        stamp,
+        time::macros::format_description!("[year]-[month]-[day]T[hour]-[minute]-[second]Z"),
+    )
+    .expect("run directory must use a filesystem-safe timestamp");
+    assert_eq!(suffix.len(), 8);
+    assert!(suffix.bytes().all(|byte| byte.is_ascii_hexdigit()));
+}
+
+#[test]
 fn write_run_record_creates_run_json_in_run_dir() {
     let tmp = tempfile::tempdir().expect("tempdir");
 
